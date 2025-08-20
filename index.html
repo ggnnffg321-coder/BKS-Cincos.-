@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BKS Cincos</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <section id="login-page" class="page"></section>
+
+    <main id="app-container" class="page">
+        
+        <div id="home-view" class="view active">
+             <header style="padding: 15px; text-align: center; background:var(--card-bg); border-bottom:1px solid #334155;"><h2>BKS Cincos</h2></header>
+             <div class="main-content">
+                 <div style="background:var(--card-bg); padding:20px; border-radius:10px; text-align:center;">
+                    <h3>الرصيد الإجمالي</h3>
+                    <p id="app-balance" style="font-size: 2rem; color: #FFD700; font-weight: 700; margin: 10px 0;">$0.00</p>
+                 </div>
+                 <div class="list-item" style="margin-top:20px; flex-direction: column; align-items: flex-start;">
+                    <h4>معلومات عنا</h4>
+                    <p style="color:var(--text-muted); margin-top:10px;"><i class="fas fa-envelope"></i> support.bkscincos@gmail.com</p>
+                 </div>
+             </div>
+        </div>
+
+        <div id="task-view" class="view">
+            <header class="view-header"><button class="back-btn" onclick="showView('home-view')"><i class="fas fa-arrow-right"></i></button><h2>المهام</h2></header>
+            <div class="main-content"><p style="text-align:center;">لا توجد مهام متاحة حاليًا. يرجى الاشتراك في خطة VIP للبدء.</p></div>
+        </div>
+        
+        <div id="vip-view" class="view">
+            <header class="view-header"><button class="back-btn" onclick="showView('home-view')"><i class="fas fa-arrow-right"></i></button><h2>كبار الشخصيات</h2></header>
+            <div class="main-content" id="full-vip-list"></div>
+        </div>
+
+        <div id="team-view" class="view">
+            <header class="view-header"><button class="back-btn" onclick="showView('home-view')"><i class="fas fa-arrow-right"></i></button><h2>الفريق</h2></header>
+            <div class="main-content"><p style="text-align:center;">ادعُ أصدقاءك للانضمام واكسب مكافآت كبيرة!</p></div>
+        </div>
+        
+        <div id="profile-view" class="view">
+            <header class="view-header"><button class="back-btn" onclick="showView('home-view')"><i class="fas fa-arrow-right"></i></button><h2>ملفي</h2></header>
+            <div class="main-content"><p style="text-align:center;" id="profile-email"></p></div>
+        </div>
+
+        <div id="deposit-view" class="view">
+            <header class="view-header"><button class="back-btn" onclick="showView('vip-view')"><i class="fas fa-arrow-right"></i></button><h2 id="deposit-title"></h2></header>
+            <div class="main-content">
+                <div class="payment-box">
+                    <h3>أرسل ثمن الاشتراك المحدد: <span id="deposit-price" style="color: #FFD700;"></span></h3>
+                    <p style="color:var(--text-muted); margin-bottom: 15px;">إلى عنوان USDT (TRC20) التالي:</p>
+                    <div class="address-box">
+                        <span>TLsGeELYfexmuhK6g3TVQ44AAt5kxZN3gb</span>
+                        <button class="btn" style="width:auto; flex-shrink:0; background:none; border:1px solid var(--accent-color); color: var(--accent-color)" onclick="copyToClipboard('TLsGeELYfexmuhK6g3TVQ44AAt5kxZN3gb')">نسخ</button>
+                    </div>
+                    <button class="btn btn-gradient" style="width: 100%; margin-top: 20px;" onclick="confirmPayment()">تأكيد الاشتراك</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="withdraw-view" class="view">
+            <header class="view-header"><button class="back-btn" onclick="showView('home-view')"><i class="fas fa-arrow-right"></i></button><h2>السحب</h2></header>
+            <div class="main-content">
+                 <div class="payment-box">
+                     <p style="text-align:center; font-size: 1.1rem; margin-bottom: 20px;">الحد الأدنى للسحب: <span style="color:#FFD700; font-weight:700;">$15</span></p>
+                 </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-view="home-view"><i class="fas fa-home"></i><span>الرئيسية</span></button>
+            <button class="nav-item" data-view="task-view"><i class="fas fa-tasks"></i><span>المهام</span></button>
+            <button class="nav-item" data-view="vip-view"><i class="fas fa-gem"></i><span>VIP</span></button>
+            <button class="nav-item" data-view="team-view"><i class="fas fa-users"></i><span>الفريق</span></button>
+            <button class="nav-item" data-view="profile-view"><i class="fas fa-user"></i><span>ملفي</span></button>
+        </nav>
+    </main>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>
